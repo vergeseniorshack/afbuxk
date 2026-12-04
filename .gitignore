@@ -1,0 +1,18 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# secrets (never commit: live Binance/LLM/MySQL credentials)
+.env
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+
+# tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.idea/
+
+# runtime
+logs/
+*.log

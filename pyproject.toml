@@ -1,0 +1,69 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sirius"
+version = "0.1.0"
+description = "Sirius: minimal LLM tool-driven trading runtime."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "aiomysql>=0.2,<0.3",
+    "apscheduler>=3.10,<4",
+    "binance-sdk-derivatives-trading-usds-futures>=17.2,<18",
+    "cryptography>=44.0",
+    "lark-oapi>=1.6.8,<2",
+    "openai>=1.40",
+    "python-dotenv>=1.0",
+    "qrcode>=7.4,<9",
+    "websockets>=17.1,<18",
+]
+
+[project.scripts]
+sirius = "sirius.__main__:main"
+sirius-feishu-setup = "sirius.feishu_setup_cli:main"
+sirius-sync = "sirius.sync_cli:main"
+sirius-install = "sirius.service_install:main"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.10",
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.6",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sirius"]
+
+[tool.uv]
+# The app uses websockets directly for market streams. The SDK REST facade does
+# not import websockets, while binance-common currently advertises an old cap.
+override-dependencies = ["websockets>=17.1,<18"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+# Ported exchange/chat facades: keep upstream formatting, do not reflow.
+"src/sirius/infra/binance/*.py" = ["E501"]
+"src/sirius/notify/gateway.py" = ["E501"]
+"src/sirius/tools/*.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+show_error_codes = true
+
+[[tool.mypy.overrides]]
+module = ["aiomysql.*", "apscheduler.*", "lark_oapi.*", "qrcode.*"]
+ignore_missing_imports = true

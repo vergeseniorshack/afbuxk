@@ -1,0 +1,1 @@
+ALTER TABLE watch ADD COLUMN reason VARCHAR(500) NOT NULL DEFAULT '' COMMENT '建watch时的自然语言原因';
